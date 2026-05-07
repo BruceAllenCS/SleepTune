@@ -18,7 +18,7 @@ GitHub command:
 
 1. Push this repo to GitHub.
 2. Open **Actions -> Android APK -> Run workflow**.
-3. Download the `sleeptune-debug-apk` artifact when the workflow completes.
+3. Download the `sleeptune-release-apk` artifact when the workflow completes.
 4. To publish an APK under Releases, push a tag like `v0.1.0`.
 
 ## Audio
