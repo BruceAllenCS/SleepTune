@@ -1,0 +1,72 @@
+[
+  {
+    "id": "rain-low",
+    "fileName": "rain-low.ogg",
+    "commonsTitle": "File:Rainthunderandbirds.ogg",
+    "title": "Rainthunderandbirds.ogg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rainthunderandbirds.ogg",
+    "downloadUrl": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Rainthunderandbirds.ogg",
+    "author": "Ezwa / PDSounds",
+    "license": "Public domain"
+  },
+  {
+    "id": "white-soft",
+    "fileName": "white-soft.ogg",
+    "commonsTitle": "File:White.Noise.ogg",
+    "title": "White.Noise.ogg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:White.Noise.ogg",
+    "downloadUrl": "https://commons.wikimedia.org/wiki/Special:Redirect/file/White.Noise.ogg",
+    "author": "Bautsch",
+    "license": "Public domain"
+  },
+  {
+    "id": "brown-deep",
+    "fileName": "brown-deep.ogg",
+    "commonsTitle": "File:Brownnoise.ogg",
+    "title": "Brownnoise.ogg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brownnoise.ogg",
+    "downloadUrl": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Brownnoise.ogg",
+    "author": "Kieff / LucasVB",
+    "license": "Public domain"
+  },
+  {
+    "id": "pink-even",
+    "fileName": "pink-even.ogg",
+    "commonsTitle": "File:Pink.Noise.ogg",
+    "title": "Pink.Noise.ogg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pink.Noise.ogg",
+    "downloadUrl": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Pink.Noise.ogg",
+    "author": "Bautsch",
+    "license": "Public domain"
+  },
+  {
+    "id": "ocean-night",
+    "fileName": "ocean-night.ogg",
+    "commonsTitle": "File:Oceanwavescrushing.ogg",
+    "title": "Oceanwavescrushing.ogg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Oceanwavescrushing.ogg",
+    "downloadUrl": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Oceanwavescrushing.ogg",
+    "author": "Luftrum",
+    "license": "CC BY 3.0"
+  },
+  {
+    "id": "forest-breeze",
+    "fileName": "forest-breeze.ogg",
+    "commonsTitle": "File:20090610_0_ambience.ogg",
+    "title": "20090610_0_ambience.ogg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:20090610_0_ambience.ogg",
+    "downloadUrl": "https://commons.wikimedia.org/wiki/Special:Redirect/file/20090610_0_ambience.ogg",
+    "author": "nille / PDSounds",
+    "license": "Public domain"
+  },
+  {
+    "id": "music-bedtime",
+    "fileName": "music-bedtime.ogg",
+    "commonsTitle": "File:Komiku_-_32_-_Sad_walk_with_sad_piano.ogg",
+    "title": "Komiku - 32 - Sad walk with sad piano.ogg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Komiku_-_32_-_Sad_walk_with_sad_piano.ogg",
+    "downloadUrl": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Komiku_-_32_-_Sad_walk_with_sad_piano.ogg",
+    "author": "Komiku",
+    "license": "CC0 1.0"
+  }
+]
