@@ -23,17 +23,19 @@ function matchGoalScore(content: ContentItem, profile: UserProfile): number {
 }
 
 function findInitialContent(profile: UserProfile, contents: ContentItem[]): ContentItem | undefined {
+  const audioContents = contents.filter((item) => item.delivery === 'AUDIO');
+
   if (profile.sleepGoal.includes('RELAX_ANXIETY')) {
-    const breathing = contents.find((item) => item.type === 'BREATHING');
+    const breathing = audioContents.find((item) => item.type === 'BREATHING');
     if (breathing) return breathing;
   }
 
-  const preferredLowRisk = contents
+  const preferredLowRisk = audioContents
     .filter((item) => profile.preferredSoundTypes.includes(item.type) && item.arousalRisk === 'LOW')
     .sort((a, b) => matchGoalScore(b, profile) - matchGoalScore(a, profile))[0];
   if (preferredLowRisk) return preferredLowRisk;
 
-  return contents.find((item) => item.type === 'RAIN') ?? contents.find((item) => item.type === 'PINK_NOISE');
+  return audioContents.find((item) => item.type === 'RAIN') ?? audioContents.find((item) => item.type === 'PINK_NOISE');
 }
 
 function findExplorationContent(

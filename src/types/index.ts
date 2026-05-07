@@ -19,6 +19,10 @@ export type StopMode = 'MANUAL' | 'TIMER' | 'FADE_OUT' | 'SMART_STOP';
 
 export type ArousalRisk = 'LOW' | 'MEDIUM' | 'HIGH';
 
+export type ContentDelivery = 'AUDIO' | 'EXTERNAL_VIDEO';
+
+export type ExternalPlatform = 'BILIBILI';
+
 export type HealthPermissionState =
   | 'NOT_DETERMINED'
   | 'AUTHORIZED'
@@ -55,12 +59,15 @@ export type ContentItem = {
   id: string;
   title: string;
   type: SoundType;
+  delivery: ContentDelivery;
   tags: string[];
   description: string;
   durationMinutes: number;
   recommendedFor: SleepGoal[];
   arousalRisk: ArousalRisk;
   audioUri: string;
+  externalUrl?: string;
+  externalPlatform?: ExternalPlatform;
   isPremium: boolean;
 };
 
@@ -155,6 +162,15 @@ export const soundTypeLabels: Record<SoundType, string> = {
   FOREST: '森林',
   LIGHT_MUSIC: '轻音乐',
   BREATHING: '呼吸引导',
+};
+
+export const contentDeliveryLabels: Record<ContentDelivery, string> = {
+  AUDIO: '本地音频',
+  EXTERNAL_VIDEO: '外部视频',
+};
+
+export const externalPlatformLabels: Record<ExternalPlatform, string> = {
+  BILIBILI: 'B站',
 };
 
 export const stopModeLabels: Record<StopMode, string> = {

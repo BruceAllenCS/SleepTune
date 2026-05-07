@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View } from 'react-native';
-import { Recommendation, soundTypeLabels, stopModeLabels } from '../types';
+import { Recommendation, externalPlatformLabels, soundTypeLabels, stopModeLabels } from '../types';
 import { colors } from '../theme/colors';
 import { spacing } from '../theme/spacing';
 import { AppCard } from './AppCard';
@@ -15,14 +15,24 @@ export function RecommendationCard({ recommendation, onStart }: Props) {
     <AppCard style={styles.card}>
       <Text style={styles.label}>今晚推荐</Text>
       <Text style={styles.title}>{recommendation.content.title}</Text>
-      <Text style={styles.type}>{soundTypeLabels[recommendation.content.type]}</Text>
+      <Text style={styles.type}>
+        {recommendation.content.delivery === 'EXTERNAL_VIDEO' && recommendation.content.externalPlatform
+          ? `${externalPlatformLabels[recommendation.content.externalPlatform]}外部视频`
+          : soundTypeLabels[recommendation.content.type]}
+      </Text>
       <View style={styles.metaRow}>
         <Text style={styles.meta}>{recommendation.timerMinutes} 分钟</Text>
-        <Text style={styles.meta}>{stopModeLabels[recommendation.stopMode]}</Text>
-        <Text style={styles.meta}>{recommendation.fadeOutEnabled ? '渐弱开启' : '不渐弱'}</Text>
+        {recommendation.content.delivery === 'EXTERNAL_VIDEO' ? (
+          <Text style={styles.meta}>跳转播放</Text>
+        ) : (
+          <>
+            <Text style={styles.meta}>{stopModeLabels[recommendation.stopMode]}</Text>
+            <Text style={styles.meta}>{recommendation.fadeOutEnabled ? '渐弱开启' : '不渐弱'}</Text>
+          </>
+        )}
       </View>
       <Text style={styles.reason}>{recommendation.reason}</Text>
-      <AppButton title="开始助眠" onPress={onStart} />
+      <AppButton title={recommendation.content.delivery === 'EXTERNAL_VIDEO' ? '打开推荐' : '开始助眠'} onPress={onStart} />
     </AppCard>
   );
 }

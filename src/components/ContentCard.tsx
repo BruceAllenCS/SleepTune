@@ -1,5 +1,5 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { ContentItem, soundTypeLabels } from '../types';
+import { ContentItem, externalPlatformLabels, soundTypeLabels } from '../types';
 import { AppCard } from './AppCard';
 import { colors } from '../theme/colors';
 import { spacing } from '../theme/spacing';
@@ -15,7 +15,11 @@ export function ContentCard({ content, onPress }: Props) {
       <AppCard style={styles.card}>
         <View style={styles.header}>
           <Text style={styles.title}>{content.title}</Text>
-          <Text style={styles.type}>{soundTypeLabels[content.type]}</Text>
+          <Text style={styles.type}>
+            {content.delivery === 'EXTERNAL_VIDEO' && content.externalPlatform
+              ? externalPlatformLabels[content.externalPlatform]
+              : soundTypeLabels[content.type]}
+          </Text>
         </View>
         <Text style={styles.description}>{content.description}</Text>
         <View style={styles.tags}>
@@ -23,7 +27,9 @@ export function ContentCard({ content, onPress }: Props) {
             <Text key={tag} style={styles.tag}>{tag}</Text>
           ))}
         </View>
-        <Text style={styles.meta}>推荐场景：{content.recommendedFor.length} 个目标 · {content.durationMinutes} 分钟</Text>
+        <Text style={styles.meta}>
+          推荐场景：{content.recommendedFor.length} 个目标 · {content.durationMinutes} 分钟 · {content.delivery === 'EXTERNAL_VIDEO' ? '跳转播放' : '音频播放'}
+        </Text>
       </AppCard>
     </Pressable>
   );

@@ -2,6 +2,8 @@ import { mockContents } from '../data/mockContents';
 import {
   ContentEffectScore,
   ContentItem,
+  ContentDelivery,
+  ExternalPlatform,
   Feedback,
   SleepGoal,
   SleepSession,
@@ -37,12 +39,15 @@ type ContentRow = {
   id: string;
   title: string;
   type: SoundType;
+  delivery: ContentDelivery;
   tags: string;
   description: string;
   duration_minutes: number;
   recommended_for: string;
   arousal_risk: ContentItem['arousalRisk'];
   audio_uri: string;
+  external_url?: string;
+  external_platform?: ExternalPlatform;
   is_premium: number;
 };
 
@@ -145,12 +150,15 @@ function mapContent(row: ContentRow): ContentItem {
     id: row.id,
     title: row.title,
     type: row.type,
+    delivery: row.delivery ?? 'AUDIO',
     tags: parseJson<string[]>(row.tags),
     description: row.description,
     durationMinutes: row.duration_minutes,
     recommendedFor: parseJson<SleepGoal[]>(row.recommended_for),
     arousalRisk: row.arousal_risk,
     audioUri: row.audio_uri,
+    externalUrl: row.external_url ?? undefined,
+    externalPlatform: row.external_platform ?? undefined,
     isPremium: bool(row.is_premium),
   };
 }

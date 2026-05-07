@@ -25,9 +25,24 @@ test('uses low-risk preferred content before feedback exists', () => {
   const recommendation = createRecommendation(profile, mockContents, [], [], []);
 
   assert.equal(recommendation.content.type, 'RAIN');
+  assert.equal(recommendation.content.delivery, 'AUDIO');
   assert.equal(recommendation.fadeOutEnabled, true);
   assert.equal(recommendation.timerMinutes, 30);
   assert.match(recommendation.reason, /偏好/);
+});
+
+test('starts anxiety onboarding recommendations with local audio before external videos', () => {
+  const titleSortedContents = [...mockContents].sort((a, b) => a.title.localeCompare(b.title));
+  const recommendation = createRecommendation(
+    { ...profile, sleepGoal: ['RELAX_ANXIETY'], preferredSoundTypes: ['BREATHING'] },
+    titleSortedContents,
+    [],
+    [],
+    [],
+  );
+
+  assert.equal(recommendation.content.id, 'breathing-478');
+  assert.equal(recommendation.content.delivery, 'AUDIO');
 });
 
 test('uses the strongest content score after feedback exists', () => {
@@ -59,4 +74,22 @@ test('includes HealthKit sleep context in the recommendation reason without chan
 
   assert.equal(recommendation.content.id, 'rain-low');
   assert.match(recommendation.reason, /Apple Health/);
+});
+
+test('can recommend an external Bilibili video when it has the strongest feedback score', () => {
+  const scores: ContentEffectScore[] = [
+    { contentId: 'rain-low', totalSessions: 3, averageSleepEase: 3, averageMorningRecovery: 3, averageListenAgain: 2, effectScore: 75, updatedAt: '2026-05-02T00:00:00.000Z' },
+    { contentId: 'bili-rain-sleep', totalSessions: 3, averageSleepEase: 4, averageMorningRecovery: 4, averageListenAgain: 3, effectScore: 100, updatedAt: '2026-05-03T00:00:00.000Z' },
+  ];
+
+  const recommendation = createRecommendation(
+    profile,
+    mockContents,
+    [],
+    [{ id: 'f1', sessionId: 's1', sleepEase: 4, morningRecovery: 4, listenAgain: 3, createdAt: '2026-05-03T00:00:00.000Z' }],
+    scores,
+  );
+
+  assert.equal(recommendation.content.id, 'bili-rain-sleep');
+  assert.equal(recommendation.content.delivery, 'EXTERNAL_VIDEO');
 });

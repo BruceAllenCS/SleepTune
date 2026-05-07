@@ -30,12 +30,15 @@ export async function runMigrations(): Promise<void> {
       id TEXT PRIMARY KEY NOT NULL,
       title TEXT NOT NULL,
       type TEXT NOT NULL,
+      delivery TEXT NOT NULL DEFAULT 'AUDIO',
       tags TEXT NOT NULL,
       description TEXT NOT NULL,
       duration_minutes INTEGER NOT NULL,
       recommended_for TEXT NOT NULL,
       arousal_risk TEXT NOT NULL,
       audio_uri TEXT NOT NULL,
+      external_url TEXT,
+      external_platform TEXT,
       is_premium INTEGER NOT NULL
     );
 
@@ -94,9 +97,14 @@ export async function runMigrations(): Promise<void> {
   await ensureColumn('user_profile', 'apple_health_enabled', 'INTEGER NOT NULL DEFAULT 0');
   await ensureColumn('user_profile', 'health_write_relaxation_enabled', 'INTEGER NOT NULL DEFAULT 0');
   await ensureColumn('user_profile', 'last_health_sync_at', 'TEXT');
+  await ensureColumn('content_items', 'delivery', "TEXT NOT NULL DEFAULT 'AUDIO'");
+  await ensureColumn('content_items', 'external_url', 'TEXT');
+  await ensureColumn('content_items', 'external_platform', 'TEXT');
 
   const existing = await db.getFirstAsync<{ count: number }>('SELECT COUNT(*) AS count FROM content_items');
   if (!existing?.count) {
+    await seedContents(mockContents);
+  } else {
     await seedContents(mockContents);
   }
 }
@@ -114,17 +122,21 @@ export async function seedContents(contents: ContentItem[]): Promise<void> {
   for (const item of contents) {
     await db.runAsync(
       `INSERT OR REPLACE INTO content_items
-        (id, title, type, tags, description, duration_minutes, recommended_for, arousal_risk, audio_uri, is_premium)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        (id, title, type, delivery, tags, description, duration_minutes, recommended_for,
+         arousal_risk, audio_uri, external_url, external_platform, is_premium)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       item.id,
       item.title,
       item.type,
+      item.delivery,
       serialize(item.tags),
       item.description,
       item.durationMinutes,
       serialize(item.recommendedFor),
       item.arousalRisk,
       item.audioUri,
+      item.externalUrl ?? null,
+      item.externalPlatform ?? null,
       item.isPremium ? 1 : 0,
     );
   }

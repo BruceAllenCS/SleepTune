@@ -5,17 +5,32 @@ import { ContentCard } from '../../src/components/ContentCard';
 import { colors } from '../../src/theme/colors';
 import { spacing } from '../../src/theme/spacing';
 import { useAppStore } from '../../src/store/useAppStore';
-import { SoundType, soundTypeLabels } from '../../src/types';
+import { ContentDelivery, SoundType, soundTypeLabels } from '../../src/types';
 
-const filters: Array<SoundType | 'ALL'> = ['ALL', 'RAIN', 'WHITE_NOISE', 'PINK_NOISE', 'BROWN_NOISE', 'OCEAN', 'FOREST', 'LIGHT_MUSIC', 'BREATHING'];
+type LibraryFilter = SoundType | ContentDelivery | 'ALL';
+
+const filters: LibraryFilter[] = ['ALL', 'RAIN', 'WHITE_NOISE', 'PINK_NOISE', 'BROWN_NOISE', 'OCEAN', 'FOREST', 'LIGHT_MUSIC', 'BREATHING', 'EXTERNAL_VIDEO'];
+
+const filterLabel = (filter: LibraryFilter) => {
+  if (filter === 'ALL') return '全部';
+  if (filter === 'EXTERNAL_VIDEO') return 'B站视频';
+  if (filter === 'AUDIO') return '音频';
+  return soundTypeLabels[filter];
+};
 
 export default function LibraryScreen() {
   const router = useRouter();
   const contents = useAppStore((state) => state.contents);
-  const [selected, setSelected] = useState<SoundType | 'ALL'>('ALL');
+  const [selected, setSelected] = useState<LibraryFilter>('ALL');
 
   const filtered = useMemo(
-    () => selected === 'ALL' ? contents : contents.filter((item) => item.type === selected),
+    () => {
+      if (selected === 'ALL') return contents;
+      if (selected === 'AUDIO' || selected === 'EXTERNAL_VIDEO') {
+        return contents.filter((item) => item.delivery === selected);
+      }
+      return contents.filter((item) => item.type === selected);
+    },
     [contents, selected],
   );
 
@@ -26,7 +41,7 @@ export default function LibraryScreen() {
         {filters.map((filter) => (
           <Pressable key={filter} onPress={() => setSelected(filter)} style={[styles.chip, selected === filter && styles.chipSelected]}>
             <Text style={[styles.chipText, selected === filter && styles.chipTextSelected]}>
-              {filter === 'ALL' ? '全部' : soundTypeLabels[filter]}
+              {filterLabel(filter)}
             </Text>
           </Pressable>
         ))}
